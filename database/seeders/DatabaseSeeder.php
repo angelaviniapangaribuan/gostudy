@@ -23,5 +23,10 @@ class DatabaseSeeder extends Seeder
             ['email' => 'test@example.com'],
             ['name' => 'Test User', 'password' => bcrypt('password')],
         );
+
+        User::updateOrCreate(
+            ['email' => 'dosen@gostudy.com'],
+            ['name' => 'Dosen GoStudy', 'password' => bcrypt('GoStudy#2026')],
+        );
     }
 }
