@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Booking;
+use App\Models\BookingMenuItem;
 use App\Models\Branch;
 use App\Models\Room;
+use App\Support\FnbCart;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -19,11 +21,14 @@ class BookingController extends Controller
 {
     public function create(Request $request): View
     {
+        $cartItems = FnbCart::items($request);
         return view('bookings.create', [
             'branches' => Branch::query()->where('is_active', true)->orderBy('name')->get(),
             'rooms' => Room::query()->with('branch')->where('is_active', true)->orderBy('name')->get(),
             'selectedBranch' => $request->integer('branch_id'),
             'selectedRoom' => $request->integer('room_id'),
+            'fnbItems' => $cartItems,
+            'fnbSubtotal' => FnbCart::subtotal($cartItems),
         ]);
     }
 
@@ -53,7 +58,9 @@ class BookingController extends Controller
             'payment_method' => ['required', Rule::in(['gopay', 'ovo', 'dana', 'qris'])],
         ])['payment_method'];
 
-        $booking = DB::transaction(function () use ($data, $request) {
+        $cartItems = FnbCart::items($request);
+        $fnbSubtotal = FnbCart::subtotal($cartItems);
+        $booking = DB::transaction(function () use ($data, $request, $cartItems, $fnbSubtotal) {
             // Lock the room row so simultaneous requests cannot both claim the same time slot.
             $room = Room::query()->where('is_active', true)->lockForUpdate()->findOrFail($data['room_id']);
             abort_unless($room->branch_id === (int) $data['branch_id'], 422, 'Ruangan tidak berada di cabang yang dipilih.');
@@ -66,7 +73,7 @@ class BookingController extends Controller
             $subtotal = $room->price_per_hour * (int) $data['duration_hours'];
             $discount = $data['student_pass_used'] ? (int) floor($subtotal * 0.10) : 0;
 
-            return Booking::create([
+            $booking = Booking::create([
                 'booking_code' => 'GS'.now()->format('ymd').Str::upper(Str::random(5)),
                 'user_id' => $request->user()->id,
                 'branch_id' => $room->branch_id,
@@ -78,20 +85,35 @@ class BookingController extends Controller
                 'subtotal' => $subtotal,
                 'student_pass_used' => $data['student_pass_used'],
                 'discount_amount' => $discount,
-                'total_amount' => $subtotal - $discount,
+                'fnb_subtotal' => $fnbSubtotal,
+                'total_amount' => $subtotal - $discount + $fnbSubtotal,
                 'payment_method' => $data['payment_method'],
                 'payment_status' => 'pending',
                 'status' => 'pending',
             ]);
+
+            foreach ($cartItems as $item) {
+                BookingMenuItem::create([
+                    'booking_id' => $booking->id,
+                    'menu_item_id' => $item->id,
+                    'menu_item_name' => $item->name,
+                    'quantity' => $item->cart_quantity,
+                    'unit_price' => $item->price,
+                    'subtotal' => $item->cart_subtotal,
+                ]);
+            }
+
+            return $booking;
         });
 
+        $request->session()->forget(FnbCart::SESSION_KEY);
         return redirect()->route('bookings.show', $booking);
     }
 
     public function show(Request $request, Booking $booking): View
     {
         abort_unless($booking->user_id === $request->user()->id, 403);
-        $booking->load(['branch', 'room']);
+        $booking->load(['branch', 'room', 'fnbItems']);
 
         $message = implode("\n", [
             'Halo GoStudy, saya ingin mengirim detail booking.',
@@ -100,7 +122,12 @@ class BookingController extends Controller
             'Ruangan: '.$booking->room->name,
             'Tanggal: '.$booking->booking_date->format('d-m-Y'),
             'Waktu: '.substr($booking->start_time, 0, 5).' - '.substr($booking->end_time, 0, 5),
+            'Biaya sewa ruangan: Rp'.number_format($booking->subtotal, 0, ',', '.'),
+            'Pesanan F&B: '.($booking->fnbItems->isNotEmpty()
+                ? $booking->fnbItems->map(fn ($item) => $item->menu_item_name.' x '.$item->quantity.' = Rp'.number_format($item->subtotal, 0, ',', '.'))->implode('; ')
+                : 'Tidak ada'),
             'Total: Rp'.number_format($booking->total_amount, 0, ',', '.'),
+            'Subtotal F&B: Rp'.number_format($booking->fnb_subtotal, 0, ',', '.'),
             'Pembayaran: '.strtoupper($booking->payment_method),
             'Detail: '.route('bookings.show', $booking),
         ]);

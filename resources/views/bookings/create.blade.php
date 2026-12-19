@@ -25,7 +25,9 @@
                 <p class="mt-4 text-xs leading-5 text-[#768078]">Status pembayaran akan tercatat sebagai menunggu konfirmasi. Integrasi gateway pembayaran dapat diaktifkan pada tahap berikutnya.</p>
             </section>
         </div>
-        <aside class="h-fit rounded-3xl border border-[#e8e9e2] bg-white p-6 sm:p-8 lg:sticky lg:top-32"><h2 class="font-display text-xl font-extrabold">Ringkasan biaya</h2><div class="mt-5 space-y-3 text-sm"><div class="flex justify-between gap-4"><span class="text-[#768078]">Ruangan</span><span id="summary-room" class="text-right font-semibold">Pilih ruangan</span></div><div class="flex justify-between"><span class="text-[#768078]">Durasi</span><span id="summary-duration" class="font-semibold">2 jam</span></div><div class="flex justify-between"><span class="text-[#768078]">Subtotal</span><span id="summary-subtotal" class="font-semibold">—</span></div><div class="flex justify-between text-[#52836a]"><span>Diskon Student Pass (10%)</span><span id="summary-discount">− Rp0</span></div></div>
+        <aside class="h-fit rounded-3xl border border-[#e8e9e2] bg-white p-6 sm:p-8 lg:sticky lg:top-32"><h2 class="font-display text-xl font-extrabold">Ringkasan biaya</h2><div class="mt-5 space-y-3 text-sm"><div class="flex justify-between gap-4"><span class="text-[#768078]">Ruangan</span><span id="summary-room" class="text-right font-semibold">Pilih ruangan</span></div><div class="flex justify-between"><span class="text-[#768078]">Durasi</span><span id="summary-duration" class="font-semibold">2 jam</span></div><div class="flex justify-between"><span class="text-[#768078]">Biaya Sewa Ruangan</span><span id="summary-subtotal" class="font-semibold">—</span></div>
+                <div class="border-t border-[#edf0e9] pt-3"><div class="flex justify-between"><span class="font-semibold">Pesanan F&amp;B</span><span class="font-semibold">Rp{{ number_format($fnbSubtotal, 0, ',', '.') }}</span></div>@forelse($fnbItems as $fnbItem)<div class="mt-2 flex justify-between gap-3 text-xs text-[#768078]"><span>{{ $fnbItem->name }} × {{ $fnbItem->cart_quantity }}</span><span>Rp{{ number_format($fnbItem->cart_subtotal, 0, ',', '.') }}</span></div>@empty<p class="mt-2 text-xs text-[#768078]">Belum ada menu F&amp;B.</p>@endforelse</div>
+                <div class="flex justify-between text-[#52836a]"><span>Diskon Student Pass (10%)</span><span id="summary-discount">− Rp0</span></div></div>
             <label class="mt-5 flex cursor-pointer items-start gap-3 rounded-2xl bg-[#f3f5f0] p-4 text-sm"><input id="student_pass_used" name="student_pass_used" type="checkbox" value="1" class="mt-1 accent-[#285c48]" @checked(old('student_pass_used'))><span><strong class="block">Gunakan diskon Student Pass</strong><span class="mt-1 block text-xs leading-5 text-[#768078]">Potongan 10% untuk pemegang Monthly Pass.</span></span></label>
             <div class="mt-6 flex items-end justify-between border-t border-[#edf0e9] pt-5"><span class="text-sm font-bold">Total</span><strong id="summary-total" class="font-display text-2xl">—</strong></div>
             <button id="submit-booking" type="submit" disabled class="mt-6 w-full cursor-not-allowed rounded-full bg-[#9caea2] px-6 py-3.5 text-sm font-extrabold text-white">Konfirmasi Booking</button><p class="mt-3 text-center text-[11px] leading-5 text-[#89938b]">Pastikan jadwal tersedia sebelum mengonfirmasi. Harga dihitung ulang di server.</p>
@@ -44,6 +46,7 @@
     const message = document.getElementById('availability-message');
     const submit = document.getElementById('submit-booking');
     const money = value => 'Rp' + new Intl.NumberFormat('id-ID').format(value || 0);
+    const fnbSubtotal = @json($fnbSubtotal);
     let available = false;
 
     function updatePrice() {
@@ -54,7 +57,7 @@
         document.getElementById('summary-duration').textContent = `${duration.value} jam`;
         document.getElementById('summary-subtotal').textContent = selected?.value ? money(price) : '—';
         document.getElementById('summary-discount').textContent = '− ' + money(discount);
-        document.getElementById('summary-total').textContent = selected?.value ? money(price - discount) : '—';
+        document.getElementById('summary-total').textContent = selected?.value ? money(price - discount + fnbSubtotal) : '—';
     }
     function invalidate() {
         available = false;

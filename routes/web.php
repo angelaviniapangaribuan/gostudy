@@ -9,6 +9,8 @@ use App\Http\Controllers\MenuController;
 Route::get('/', HomeController::class)->name('home');
 Route::get('/ruangan', [RoomController::class, 'index'])->name('rooms.index');
 Route::get('/konsumsi', [MenuController::class, 'index'])->name('menu.index');
+Route::post('/konsumsi/keranjang', [MenuController::class, 'add'])->name('menu.cart.add');
+Route::delete('/konsumsi/keranjang/{menuItem}', [MenuController::class, 'remove'])->name('menu.cart.remove');
 Route::get('/ruangan/{slug}', [RoomController::class, 'show'])->name('rooms.show');
 
 // Livewire discovers single-file components in resources/views/components.

@@ -19,7 +19,7 @@ class CatalogSeeder extends Seeder
             ['name' => 'Air Mineral', 'category' => 'Minuman dingin', 'description' => 'Air mineral botol 600 ml.', 'price' => 8000, 'image_url' => 'https://images.unsplash.com/photo-1595994195534-d5219f02f99f?auto=format&fit=crop&w=900&q=85'],
             ['name' => 'Croissant Butter', 'category' => 'Camilan', 'description' => 'Pastry renyah berlapis dengan butter.', 'price' => 18000, 'image_url' => 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85'],
             ['name' => 'Pisang Cokelat', 'category' => 'Camilan', 'description' => 'Pisang goreng dengan lelehan cokelat.', 'price' => 16000, 'image_url' => 'https://images.unsplash.com/photo-1693082146711-386d48c6de97?auto=format&fit=crop&w=900&q=85'],
-            ['name' => 'Roti Panggang Keju', 'category' => 'Camilan', 'description' => 'Roti panggang hangat dengan keju.', 'price' => 20000, 'image_url' => 'https://images.unsplash.com/photo-1677511084683-0eba66ebaa7c?auto=format&fit=crop&w=900&q=85'],
+            ['name' => 'Roti Panggang Keju', 'category' => 'Camilan', 'description' => 'Roti panggang hangat dengan keju.', 'price' => 20000, 'image_url' => 'https://images.pexels.com/photos/14941252/pexels-photo-14941252.jpeg?auto=compress&cs=tinysrgb&w=900'],
         ];
 
         foreach ($menu as $item) {
