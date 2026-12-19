@@ -10,6 +10,22 @@ class CatalogSeeder extends Seeder
 {
     public function run(): void
     {
+        $menu = [
+            ['name' => 'Kopi Susu Gula Aren', 'category' => 'Kopi & teh', 'description' => 'Espresso, susu segar, dan manis gula aren.', 'price' => 22000],
+            ['name' => 'Americano', 'category' => 'Kopi & teh', 'description' => 'Espresso dengan air, nikmat panas atau dingin.', 'price' => 18000],
+            ['name' => 'Matcha Latte', 'category' => 'Kopi & teh', 'description' => 'Teh matcha lembut dengan susu segar.', 'price' => 25000],
+            ['name' => 'Es Teh Lemon', 'category' => 'Minuman dingin', 'description' => 'Teh hitam dingin dengan perasan lemon.', 'price' => 15000],
+            ['name' => 'Chocolate Frappé', 'category' => 'Minuman dingin', 'description' => 'Cokelat dingin creamy dengan es.', 'price' => 24000],
+            ['name' => 'Air Mineral', 'category' => 'Minuman dingin', 'description' => 'Air mineral botol 600 ml.', 'price' => 8000],
+            ['name' => 'Croissant Butter', 'category' => 'Camilan', 'description' => 'Pastry renyah berlapis dengan butter.', 'price' => 18000],
+            ['name' => 'Pisang Cokelat', 'category' => 'Camilan', 'description' => 'Pisang goreng dengan lelehan cokelat.', 'price' => 16000],
+            ['name' => 'Roti Panggang Keju', 'category' => 'Camilan', 'description' => 'Roti panggang hangat dengan keju.', 'price' => 20000],
+        ];
+
+        foreach ($menu as $item) {
+            \App\Models\MenuItem::updateOrCreate(['name' => $item['name']], $item + ['is_available' => true]);
+        }
+
         $branches = [
             [
                 'name' => 'UNJ Rawamangun', 'slug' => 'unj-rawamangun',

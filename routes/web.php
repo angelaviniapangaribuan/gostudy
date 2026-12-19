@@ -4,9 +4,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RoomController;
+use App\Http\Controllers\MenuController;
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('/ruangan', [RoomController::class, 'index'])->name('rooms.index');
+Route::get('/konsumsi', [MenuController::class, 'index'])->name('menu.index');
 Route::get('/ruangan/{slug}', [RoomController::class, 'show'])->name('rooms.show');
 
 // Livewire discovers single-file components in resources/views/components.
