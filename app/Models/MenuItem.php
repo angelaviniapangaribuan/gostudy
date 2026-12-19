@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class MenuItem extends Model
 {
-    protected $fillable = ['name', 'category', 'description', 'price', 'is_available'];
+    protected $fillable = ['name', 'category', 'description', 'price', 'image_url', 'is_available'];
 
     protected function casts(): array
     {
