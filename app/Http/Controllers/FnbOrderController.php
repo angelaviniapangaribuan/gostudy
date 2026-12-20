@@ -76,8 +76,24 @@ class FnbOrderController extends Controller
     public function show(Request $request, FnbOrder $fnbOrder): View
     {
         abort_unless($fnbOrder->user_id === $request->user()->id, 403);
-        $fnbOrder->load(['branch', 'items']);
+        $fnbOrder->load(['branch', 'items', 'user']);
 
-        return view('fnb-orders.show', ['order' => $fnbOrder]);
+        $method = $fnbOrder->fulfillment_method === 'dine_in'
+            ? 'Dine-in (Area Kafe/Santai)'
+            : 'Takeaway';
+        $message = implode("\n", [
+            'Konfirmasi Pesanan F&B GoStudy',
+            'Kode Pesanan: '.$fnbOrder->order_code,
+            'Nama Pemesan: '.$request->user()->name,
+            'Lokasi Cabang: '.$fnbOrder->branch->name,
+            'Metode: '.$method,
+            'Rincian Item F&B:',
+            ...$fnbOrder->items->map(fn ($item) => '- '.$item->menu_item_name.' | Qty: '.$item->quantity.' | Subtotal: Rp'.number_format($item->subtotal, 0, ',', '.'))->all(),
+            'Total Pembayaran: Rp'.number_format($fnbOrder->total_amount, 0, ',', '.'),
+        ]);
+        $phone = preg_replace('/\D+/', '', (string) $fnbOrder->branch->whatsapp_phone);
+        $whatsappUrl = 'https://wa.me/'.($phone ?: '').'?text='.urlencode($message);
+
+        return view('fnb-orders.show', ['order' => $fnbOrder, 'whatsappUrl' => $whatsappUrl]);
     }
 }
