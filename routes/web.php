@@ -34,6 +34,7 @@ Route::post('/logout', function (\Illuminate\Http\Request $request) {
 
 Route::middleware('auth')->group(function () {
     Route::get('/profil', ProfileController::class)->name('profile.index');
+    Route::patch('/profil', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/konsumsi/checkout', [FnbOrderController::class, 'create'])->name('fnb-orders.create');
     Route::post('/konsumsi/checkout', [FnbOrderController::class, 'store'])->name('fnb-orders.store');
     Route::get('/pesanan-fnb/{fnbOrder}', [FnbOrderController::class, 'show'])->name('fnb-orders.show');
