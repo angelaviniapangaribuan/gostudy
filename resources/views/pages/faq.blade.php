@@ -9,7 +9,7 @@
             ['Bagaimana cara reschedule atau membatalkan booking?', 'Untuk saat ini reschedule dan pembatalan mandiri belum tersedia di aplikasi. Hubungi cabang melalui detail kontak yang tercantum pada konfirmasi booking untuk meminta bantuan.'],
             ['Metode pembayaran apa yang tersedia?', 'Form booking menyediakan GoPay, OVO, DANA, dan QRIS. Status pembayaran tercatat menunggu konfirmasi; gateway pembayaran belum terintegrasi.'],
             ['Apakah Student Pass bisa digunakan di cabang berbeda?', 'Pilihan diskon Student Pass tersedia saat booking di cabang GoStudy aktif. Diskon 10% dihitung dari biaya sewa ruangan dan tidak mencakup F&B.'],
-            ['Bagaimana cara memesan makanan dan minuman?', 'Pilih menu di Katalog F&B, atur jumlahnya, lalu lanjutkan ke booking. Pesanan dan subtotal akan ikut masuk ke rincian tagihan.'],
+            ['Bagaimana cara memesan makanan dan minuman?', 'Pilih menu di Katalog F&B, atur jumlahnya, lalu tekan Pesan Sekarang untuk checkout F&B mandiri atau lanjutkan ke booking ruangan. Pesanan dan subtotal akan mengikuti alur yang dipilih.'],
             ['Bolehkah membawa makanan dari luar?', 'Aturan makanan dapat berbeda di tiap cabang. Tanyakan kepada petugas cabang sebelum membawa makanan dari luar.'],
             ['Apakah tersedia Wi-Fi dan stopkontak?', 'Fasilitas berbeda menurut tipe ruang. Periksa daftar fasilitas pada detail ruang; beberapa ruang menyediakan Wi-Fi cepat dan stopkontak.'],
             ['Bisakah saya booking untuk belajar sendiri atau kelompok?', 'Bisa. Pilih Focus Pod atau Study Room untuk sesi mandiri, dan Group Meeting Room untuk diskusi kelompok. Kapasitas tercantum pada kartu dan detail ruangan.'],

@@ -14,11 +14,17 @@
                     <article class="overflow-hidden rounded-3xl border border-[#d3d9c6] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
                         <div class="h-44 rounded-t-3xl bg-[#E6E9D8] sm:h-48"><img src="{{ $item->image_url }}" alt="{{ $item->name }}" class="h-full w-full rounded-t-3xl object-cover" loading="lazy" onerror="this.onerror=null;this.style.display='none';"></div>
                         <div class="p-5">
-                        <h3 class="font-display text-lg font-extrabold">{{ $item->name }}</h3>
-                        <p class="mt-2 min-h-10 text-sm leading-5 text-[#53605c]">{{ $item->description }}</p>
-                        <div class="mt-5 flex items-center justify-between border-t border-[#d3d9c6] pt-4"><span class="rounded-full bg-[#E6E9D8] px-3 py-1.5 text-xs font-semibold text-[#53605c]">{{ $item->category }}</span><strong class="font-display text-lg">Rp{{ number_format($item->price, 0, ',', '.') }}</strong></div>
-                        <form method="POST" action="{{ route('menu.cart.add') }}" class="mt-4 flex gap-2">@csrf<input type="hidden" name="menu_item_id" value="{{ $item->id }}"><label class="sr-only" for="quantity-{{ $item->id }}">Jumlah {{ $item->name }}</label><input id="quantity-{{ $item->id }}" type="number" name="quantity" min="1" max="20" value="1" required class="w-20 rounded-xl border border-[#cbd3c2] px-3 py-2 text-sm"><button type="submit" class="flex-1 rounded-full bg-[#03695E] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#02574f]">{{ $item->cart_quantity ? 'Tambah (' . $item->cart_quantity . ' di keranjang)' : 'Tambah ke keranjang' }}</button></form>
-                        @if($item->cart_quantity)<form method="POST" action="{{ route('menu.cart.remove', $item) }}" class="mt-2">@csrf @method('DELETE')<button type="submit" class="text-xs font-semibold text-[#53605c] underline">Hapus dari keranjang</button></form>@endif
+                            <h3 class="font-display text-lg font-extrabold">{{ $item->name }}</h3>
+                            <p class="mt-2 min-h-10 text-sm leading-5 text-[#53605c]">{{ $item->description }}</p>
+                            <div class="mt-5 flex items-center justify-between border-t border-[#d3d9c6] pt-4"><span class="rounded-full bg-[#E6E9D8] px-3 py-1.5 text-xs font-semibold text-[#53605c]">{{ $item->category }}</span><strong class="font-display text-lg">Rp{{ number_format($item->price, 0, ',', '.') }}</strong></div>
+                            <div class="mt-4 flex items-center justify-between gap-3">
+                                <span class="text-xs font-semibold text-[#53605c]">Jumlah</span>
+                                <div class="inline-flex items-center gap-3 rounded-full border border-[#cbd3c2] bg-[#E6E9D8] p-1.5">
+                                    <button type="button" data-fnb-adjust="-1" data-menu-item="{{ $item->id }}" aria-label="Kurangi {{ $item->name }}" class="grid size-8 place-items-center rounded-full bg-white font-bold text-[#03695E]">−</button>
+                                    <span data-cart-quantity="{{ $item->id }}" class="min-w-5 text-center text-sm font-extrabold">{{ $item->cart_quantity }}</span>
+                                    <button type="button" data-fnb-adjust="1" data-menu-item="{{ $item->id }}" aria-label="Tambah {{ $item->name }}" class="grid size-8 place-items-center rounded-full bg-[#03695E] font-bold text-white">+</button>
+                                </div>
+                            </div>
                         </div>
                     </article>
                 @endforeach
@@ -28,8 +34,32 @@
         <div class="mt-10 rounded-3xl border border-dashed border-[#cbd5ca] bg-white p-10 text-center"><p class="font-bold">Menu sedang disiapkan.</p><p class="mt-2 text-sm text-[#53605c]">Jalankan seeder katalog untuk memuat pilihan F&amp;B.</p></div>
     @endforelse
 </section>
-<aside class="fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-3xl items-center justify-between gap-4 rounded-2xl border border-[#cbd3c2] bg-white/95 p-4 shadow-xl backdrop-blur">
-    <div><p class="text-xs font-semibold text-[#53605c]">Keranjang F&amp;B · {{ $cartQuantity }} item</p><p class="mt-1 font-display text-lg font-extrabold">Rp{{ number_format($cartSubtotal, 0, ',', '.') }}</p></div>
-    <a href="{{ route('bookings.create') }}" class="rounded-full bg-[#03695E] px-5 py-3 text-sm font-bold text-white hover:bg-[#02574f]">Lanjut ke booking →</a>
+<aside class="fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-3xl items-center justify-between gap-4 rounded-2xl border border-[#cbd3c2] bg-white/95 p-4 shadow-xl backdrop-blur" aria-live="polite">
+    <div><p class="text-xs font-semibold text-[#53605c]">Keranjang F&amp;B · <span id="fnb-cart-count">{{ $cartQuantity }}</span> item</p><p id="fnb-cart-subtotal" data-value="{{ $cartSubtotal }}" class="mt-1 font-display text-lg font-extrabold">Rp{{ number_format($cartSubtotal, 0, ',', '.') }}</p></div>
+    <a href="{{ route('fnb-orders.create') }}" class="rounded-full bg-[#03695E] px-5 py-3 text-sm font-bold text-white hover:bg-[#02574f]">Pesan Sekarang</a>
 </aside>
+<script>
+    const cartToken = document.querySelector('meta[name="csrf-token"]').content;
+    const rupiah = value => 'Rp' + new Intl.NumberFormat('id-ID').format(value);
+    document.querySelectorAll('[data-fnb-adjust]').forEach(button => button.addEventListener('click', async () => {
+        button.disabled = true;
+        try {
+            const response = await fetch(@json(route('menu.cart.adjust')), {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': cartToken},
+                body: JSON.stringify({menu_item_id: Number(button.dataset.menuItem), delta: Number(button.dataset.fnbAdjust)})
+            });
+            if (!response.ok) throw new Error('Keranjang gagal diperbarui.');
+            const result = await response.json();
+            document.querySelector(`[data-cart-quantity="${result.menu_item_id}"]`).textContent = result.quantity;
+            document.getElementById('fnb-cart-count').textContent = result.item_count;
+            document.getElementById('fnb-cart-subtotal').textContent = rupiah(result.fnb_subtotal);
+            document.getElementById('fnb-cart-subtotal').dataset.value = result.fnb_subtotal;
+        } catch (error) {
+            alert(error.message);
+        } finally {
+            button.disabled = false;
+        }
+    }));
+</script>
 @endsection

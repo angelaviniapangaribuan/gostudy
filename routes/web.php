@@ -6,6 +6,8 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\FnbOrderController;
+use App\Http\Controllers\ProfileController;
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('/lokasi', [PageController::class, 'locations'])->name('locations.index');
@@ -31,6 +33,10 @@ Route::post('/logout', function (\Illuminate\Http\Request $request) {
 })->middleware('auth')->name('logout');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/profil', ProfileController::class)->name('profile.index');
+    Route::get('/konsumsi/checkout', [FnbOrderController::class, 'create'])->name('fnb-orders.create');
+    Route::post('/konsumsi/checkout', [FnbOrderController::class, 'store'])->name('fnb-orders.store');
+    Route::get('/pesanan-fnb/{fnbOrder}', [FnbOrderController::class, 'show'])->name('fnb-orders.show');
     Route::get('/booking', [BookingController::class, 'create'])->name('bookings.create');
     Route::get('/booking/availability', [BookingController::class, 'availability'])->name('bookings.availability');
     Route::post('/booking', [BookingController::class, 'store'])->name('bookings.store');

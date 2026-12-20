@@ -33,7 +33,7 @@
             </div>
             <div class="flex shrink-0 items-center gap-2">
                 @auth
-                    <a href="{{ route('dashboard') }}" class="hidden rounded-full border border-[#cbd3c2] px-4 py-2 text-sm font-bold text-[#03695E] sm:inline-flex">{{ auth()->user()->name }}</a>
+                    <a href="{{ route('profile.index') }}" @class(['rounded-full border px-3 py-2 text-xs sm:px-4 sm:text-sm', 'border-[#6EAF5F] bg-[#E6E9D8] font-extrabold text-[#03695E]' => request()->routeIs('profile.*'), 'border-[#cbd3c2] font-bold text-[#03695E]' => ! request()->routeIs('profile.*')])>Profil</a>
                     <form method="POST" action="{{ route('logout') }}">@csrf<button class="rounded-full bg-[#03695E] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#02574f]">Keluar</button></form>
                 @else
                     <a href="{{ route('login') }}" class="rounded-full border border-[#cbd3c2] px-4 py-2 text-sm font-bold text-[#03695E]">Masuk</a>
