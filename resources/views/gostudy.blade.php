@@ -97,16 +97,30 @@
         </section>
 
         <section id="lokasi" class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
-            <div class="mb-8"><p class="text-xs font-extrabold uppercase tracking-[.2em] text-[#718d6c]">DEKAT DENGAN KAMPUS</p><h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Pilih cabang favoritmu.</h2><p class="mt-3 max-w-2xl text-sm leading-6 text-[#768078]">Pilih lokasi belajar terdekat dari kampusmu.</p></div>
+            <div class="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+                <div><p class="text-xs font-extrabold uppercase tracking-[.2em] text-[#718d6c]">DEKAT DENGAN KAMPUS</p><h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Pilih cabang favoritmu.</h2><p class="mt-3 max-w-2xl text-sm leading-6 text-[#768078]">Pilih lokasi belajar terdekat dari kampusmu.</p></div>
+                <label for="location-branch-filter" class="block w-full lg:max-w-sm"><span class="mb-2 block text-sm font-bold text-[#40554a]">Pilih Lokasi Cabang</span><span class="relative block"><select id="location-branch-filter" class="w-full appearance-none rounded-2xl border border-[#dce3db] bg-white px-4 py-3.5 pr-12 text-sm font-semibold text-[#285c48] shadow-sm outline-none transition focus:border-[#52836a] focus:ring-2 focus:ring-[#285c48]/15"><option value="all">Semua Cabang</option>@foreach($branches as $branch)<option value="{{ $branch->slug }}">{{ $branch->name }}</option>@endforeach</select><svg viewBox="0 0 24 24" fill="none" class="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2 text-[#285c48]" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></label>
+            </div>
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 @foreach($branches as $branch)
-                    <article class="flex flex-col justify-between rounded-3xl border border-[#e8e9e2] bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg sm:p-7">
+                    <article data-branch-card data-branch-slug="{{ $branch->slug }}" class="flex flex-col justify-between rounded-3xl border border-[#e8e9e2] bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg sm:p-7">
                         <div><span class="grid size-12 place-items-center rounded-2xl bg-[#edf3e8]"><svg viewBox="0 0 24 24" fill="none" class="size-6 text-[#285c48]" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg></span><h3 class="mt-5 font-display text-xl font-extrabold">{{ $branch->name }}</h3><p class="mt-2 text-sm leading-6 text-[#768078]">{{ $branch->address }}</p><p class="mt-3 text-xs font-semibold text-[#718d6c]">{{ $branch->rooms_count }} pilihan ruangan</p></div>
                         <div class="mt-6 flex items-center justify-between gap-3 border-t border-[#edf0e9] pt-4"><span class="text-xs font-semibold text-[#59675f]">{{ $branch->city }}</span><a href="{{ route('rooms.index', ['branch_id' => $branch->id]) }}" class="text-sm font-bold text-[#285c48]">Lihat ruangan &rarr;</a></div>
                     </article>
                 @endforeach
             </div>
         </section>
+        <script>
+            (() => {
+                const filter = document.getElementById('location-branch-filter');
+                if (!filter) return;
+                filter.addEventListener('change', () => {
+                    document.querySelectorAll('[data-branch-card]').forEach(card => {
+                        card.style.display = filter.value === 'all' || card.dataset.branchSlug === filter.value ? '' : 'none';
+                    });
+                });
+            })();
+        </script>
 
         <section id="konsumsi" class="bg-[#eef1e9]">
             <div class="mx-auto grid max-w-7xl gap-8 px-5 py-14 md:grid-cols-[1fr_auto] md:items-center lg:px-8 lg:py-16"><div><p class="text-xs font-extrabold uppercase tracking-[.2em] text-[#718d6c]">TEMAN SAAT BELAJAR</p><h2 class="mt-3 font-display text-3xl font-extrabold">Isi energi, lanjut berproses.</h2><p class="mt-3 max-w-2xl text-sm leading-6 text-[#68756d]">Pilih kopi, minuman segar, dan camilan dari katalog F&amp;B dan vending machine di cabang kami.</p><div class="mt-5 flex flex-wrap gap-2"><span class="rounded-full bg-white px-4 py-2 text-xs font-semibold">☕ Kopi &amp; teh</span><span class="rounded-full bg-white px-4 py-2 text-xs font-semibold">🥤 Minuman dingin</span><span class="rounded-full bg-white px-4 py-2 text-xs font-semibold">🥐 Camilan</span></div></div><a href="{{ route('menu.index') }}" class="inline-flex w-fit items-center rounded-full border border-[#b9c8b8] px-6 py-3 text-sm font-bold text-[#285c48] hover:bg-white">Jelajahi katalog <span class="ml-2">→</span></a></div>
