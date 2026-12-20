@@ -1,0 +1,10 @@
+@extends('layouts.site', ['title' => 'Tentang Kami — GoStudy'])
+
+@section('content')
+<section class="mx-auto max-w-6xl px-5 py-12 lg:px-8 lg:py-16">
+    <p class="text-xs font-extrabold uppercase tracking-[.2em] text-[#6EAF5F]">TENTANG GOSTUDY</p><h1 class="mt-3 max-w-3xl font-display text-4xl font-extrabold tracking-tight">Ruang nyaman untuk belajar dan bertumbuh.</h1><p class="mt-5 max-w-3xl text-base leading-7 text-[#53605c]">GoStudy adalah ruang belajar dekat kampus yang membantu mahasiswa menemukan tempat untuk fokus, berdiskusi, dan menyelesaikan pekerjaan. Kami percaya lingkungan yang nyaman dapat mendukung kebiasaan belajar yang lebih baik.</p>
+    <div class="mt-9 grid gap-5 md:grid-cols-2"><article class="rounded-3xl bg-[#03695E] p-7 text-white sm:p-9"><h2 class="font-display text-2xl font-extrabold">Visi</h2><p class="mt-3 text-sm leading-6 text-white/85">Menjadi ruang belajar yang mudah dijangkau, nyaman, dan mendukung mahasiswa mengembangkan ide serta potensi mereka.</p></article><article class="rounded-3xl border border-[#d3d9c6] bg-white p-7 sm:p-9"><h2 class="font-display text-2xl font-extrabold">Misi</h2><ul class="mt-3 list-inside list-disc space-y-2 text-sm leading-6 text-[#53605c]"><li>Menyediakan pilihan ruang untuk belajar mandiri dan kolaborasi.</li><li>Menghadirkan fasilitas yang mendukung kegiatan akademik.</li><li>Membuat proses memilih lokasi dan booking lebih praktis.</li></ul></article></div>
+    <section class="mt-8 rounded-3xl border border-[#d3d9c6] bg-white p-7 sm:p-9"><h2 class="font-display text-2xl font-extrabold">Kenapa GoStudy dibuat?</h2><p class="mt-3 max-w-4xl text-sm leading-7 text-[#53605c]">Mahasiswa sering membutuhkan ruang yang tenang untuk belajar, tempat untuk bertukar ide, atau lokasi nyaman di sela aktivitas kampus. GoStudy hadir agar ruang yang sesuai kebutuhan dapat ditemukan dan dipesan dengan lebih mudah, dekat dengan kampus-kampus di Jabodetabek.</p></section>
+    <a href="{{ route('locations.index') }}" class="mt-8 inline-flex rounded-full bg-[#03695E] px-6 py-3.5 text-sm font-extrabold text-white hover:bg-[#02574f]">Temukan cabang GoStudy &rarr;</a>
+</section>
+@endsection

@@ -64,8 +64,8 @@ class CatalogSeeder extends Seeder
         foreach ($branches as $branchData) {
             $branch = Branch::updateOrCreate(['slug' => $branchData['slug']], $branchData);
             $rooms = [
-                ['Focus Pod', 'focus-pod', 'Ruang privat untuk belajar dengan fokus penuh.', 1, ['Kedap suara', 'Wi-Fi cepat', 'Stop kontak'], 20000, 'photo-1497366754035-f200968a6e72'],
-                ['Study Room', 'study-room', 'Ruang nyaman untuk belajar mandiri atau berdua.', 2, ['Meja ergonomis', 'Whiteboard', 'Wi-Fi cepat'], 35000, 'photo-1497366216548-37526070297c'],
+                ['Focus Pod', 'focus-pod', 'Bilik kaca akustik privat untuk belajar dengan fokus penuh.', 1, ['Panel akustik', 'Wi-Fi cepat', 'Stop kontak'], 20000, 'https://images.pexels.com/photos/27439927/pexels-photo-27439927.jpeg?auto=compress&cs=tinysrgb&w=1000'],
+                ['Study Room', 'study-room', 'Ruang hangat dan tenang untuk belajar mandiri atau berdua.', 2, ['Meja belajar', 'Lampu meja', 'Wi-Fi cepat'], 35000, 'https://images.unsplash.com/photo-1709742071432-720f840900d3?auto=format&fit=crop&w=1000&q=85'],
                 ['Group Meeting Room', 'group-meeting-room', 'Ruang kolaborasi untuk diskusi dan presentasi kelompok.', 6, ['Layar presentasi', 'Whiteboard', 'Kopi & teh'], 75000, 'https://images.pexels.com/photos/18033206/pexels-photo-18033206.jpeg?auto=compress&cs=tinysrgb&w=1000'],
             ];
 

@@ -5,11 +5,18 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\PageController;
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('/lokasi', [PageController::class, 'locations'])->name('locations.index');
+Route::redirect('/cabang', '/lokasi')->name('branches.index');
+Route::get('/student-pass', [PageController::class, 'studentPass'])->name('student-pass');
+Route::get('/faq', [PageController::class, 'faq'])->name('faq');
+Route::get('/tentang-kami', [PageController::class, 'about'])->name('about');
 Route::get('/ruangan', [RoomController::class, 'index'])->name('rooms.index');
 Route::get('/konsumsi', [MenuController::class, 'index'])->name('menu.index');
 Route::post('/konsumsi/keranjang', [MenuController::class, 'add'])->name('menu.cart.add');
+Route::post('/konsumsi/keranjang/adjust', [MenuController::class, 'adjust'])->name('menu.cart.adjust');
 Route::delete('/konsumsi/keranjang/{menuItem}', [MenuController::class, 'remove'])->name('menu.cart.remove');
 Route::get('/ruangan/{slug}', [RoomController::class, 'show'])->name('rooms.show');
 

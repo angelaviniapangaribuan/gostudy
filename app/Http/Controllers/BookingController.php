@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Booking;
 use App\Models\BookingMenuItem;
 use App\Models\Branch;
+use App\Models\MenuItem;
 use App\Models\Room;
 use App\Support\FnbCart;
 use Carbon\Carbon;
@@ -22,12 +23,19 @@ class BookingController extends Controller
     public function create(Request $request): View
     {
         $cartItems = FnbCart::items($request);
+        $cartQuantities = $cartItems->pluck('cart_quantity', 'id');
+        $menuItems = MenuItem::query()->where('is_available', true)->orderBy('category')->orderBy('name')->get();
+        $menuItems->each(function (MenuItem $item) use ($cartQuantities) {
+            $item->cart_quantity = (int) ($cartQuantities[$item->id] ?? 0);
+        });
+
         return view('bookings.create', [
             'branches' => Branch::query()->where('is_active', true)->orderBy('name')->get(),
             'rooms' => Room::query()->with('branch')->where('is_active', true)->orderBy('name')->get(),
             'selectedBranch' => $request->integer('branch_id'),
             'selectedRoom' => $request->integer('room_id'),
             'fnbItems' => $cartItems,
+            'menuItems' => $menuItems,
             'fnbSubtotal' => FnbCart::subtotal($cartItems),
         ]);
     }
