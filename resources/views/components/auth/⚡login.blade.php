@@ -39,7 +39,7 @@ new class extends Component
 
 <div style="min-height:100vh;background:#E6E9D8;display:grid;place-items:center;padding:24px;font-family:Arial,sans-serif;color:#17211F">
     <main style="width:min(440px,100%);background:white;padding:40px;border-radius:20px;box-shadow:0 18px 50px #17211F14">
-        <a href="/" style="font-size:14px;color:#239ECA;text-decoration:none;font-weight:700">GoStudy</a>
+        <a href="/" aria-label="GoStudy beranda" style="display:inline-flex;align-items:center;gap:10px;font-size:14px;color:#239ECA;text-decoration:none;font-weight:700"><img src="{{ asset('images/logo-gostudy.jpg') }}" alt="Logo GoStudy" style="width:40px;height:40px;border-radius:10px;object-fit:cover">GoStudy</a>
         <h1 style="margin:18px 0 8px;font-size:30px">Selamat datang kembali</h1>
         <p style="color:#53605c;margin:0 0 28px">Masuk untuk melanjutkan perjalanan belajarmu.</p>
         <form wire:submit="login" style="display:grid;gap:18px">

@@ -4,6 +4,7 @@
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#E6E9D8">
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-gostudy.jpg') }}">
     <title>{{ $title ?? 'GoStudy' }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +25,7 @@
     @endphp
     <header class="sticky top-0 z-40 border-b border-[#d3d9c6] bg-[#E6E9D8]/95 backdrop-blur-xl">
         <nav class="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-4 lg:px-8" aria-label="Navigasi utama">
-            <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2 font-extrabold" aria-label="GoStudy beranda"><span class="grid size-10 place-items-center rounded-xl bg-[#03695E] text-lg text-white">G</span><span class="font-display text-xl">Go<span class="text-[#6EAF5F]">Study</span></span></a>
+            <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2 font-extrabold" aria-label="GoStudy beranda"><img src="{{ asset('images/logo-gostudy.jpg') }}" alt="Logo GoStudy" class="size-10 rounded-lg object-cover"><span class="font-display text-xl">Go<span class="text-[#6EAF5F]">Study</span></span></a>
             <div class="hidden items-center gap-4 xl:flex">
                 @foreach($navigation as $item)
                     <a href="{{ $item['url'] }}" @class(['border-b-2 pb-1 text-sm transition', 'border-[#6EAF5F] font-extrabold text-[#03695E]' => $item['active'], 'border-transparent font-semibold text-[#46534F] hover:border-[#239ECA] hover:text-[#03695E]' => ! $item['active']]) @if($item['active']) aria-current="page" @endif>{{ $item['label'] }}</a>
@@ -46,6 +47,6 @@
         </div>
     </header>
     <main>@yield('content')</main>
-    <footer class="border-t border-[#d3d9c6] bg-white"><div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-7 text-xs text-[#46534F] sm:flex-row sm:items-center sm:justify-between lg:px-8"><a href="{{ route('home') }}" class="font-display text-lg font-extrabold text-[#17211F]">Go<span class="text-[#6EAF5F]">Study</span></a><div class="flex flex-wrap gap-x-5 gap-y-2"><a href="{{ route('about') }}" class="hover:text-[#03695E]">Tentang Kami</a><a href="{{ route('faq') }}" class="hover:text-[#03695E]">FAQ</a><a href="{{ route('locations.index') }}" class="hover:text-[#03695E]">Lokasi Cabang</a></div><p>&copy; {{ date('Y') }} GoStudy</p></div></footer>
+    <footer class="border-t border-[#d3d9c6] bg-white"><div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-7 text-xs text-[#46534F] sm:flex-row sm:items-center sm:justify-between lg:px-8"><a href="{{ route('home') }}" class="inline-flex items-center gap-2 font-display text-lg font-extrabold text-[#17211F]"><img src="{{ asset('images/logo-gostudy.jpg') }}" alt="Logo GoStudy" class="size-9 rounded-lg object-cover">Go<span class="-ml-2 text-[#6EAF5F]">Study</span></a><div class="flex flex-wrap gap-x-5 gap-y-2"><a href="{{ route('about') }}" class="hover:text-[#03695E]">Tentang Kami</a><a href="{{ route('faq') }}" class="hover:text-[#03695E]">FAQ</a><a href="{{ route('locations.index') }}" class="hover:text-[#03695E]">Lokasi Cabang</a></div><p>&copy; {{ date('Y') }} GoStudy</p></div></footer>
 </body>
 </html>

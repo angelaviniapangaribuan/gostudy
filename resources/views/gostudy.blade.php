@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#E6E9D8">
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-gostudy.jpg') }}">
     <title>GoStudy — Ruang fokus, ide tumbuh</title>
     <meta name="description" content="Temukan ruang belajar nyaman di GoStudy. Booking ruang individu dan kelompok di UNJ Rawamangun atau UI Depok.">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -23,7 +24,7 @@
     <header class="sticky top-0 z-50 border-b border-[#d3d9c6] bg-[#E6E9D8]/95 backdrop-blur-xl">
         <nav class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 lg:px-8" aria-label="Navigasi utama">
             <a href="{{ url('/') }}" class="flex shrink-0 items-center gap-2.5" aria-label="GoStudy beranda">
-                <span class="grid size-10 place-items-center rounded-xl bg-[#03695E] text-white"><svg viewBox="0 0 24 24" fill="none" class="size-6" aria-hidden="true"><path d="M5 19V8.5L12 4l7 4.5V19h-5v-6h-4v6H5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 8 3 2 3-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                <img src="{{ asset('images/logo-gostudy.jpg') }}" alt="Logo GoStudy" class="size-10 rounded-lg object-cover">
                 <span class="font-display text-xl font-extrabold tracking-tight">Go<span class="text-[#6EAF5F]">Study</span></span>
             </a>
             <div class="hidden items-center gap-6 xl:flex">
@@ -138,6 +139,6 @@
         <section id="booking" class="mx-auto max-w-7xl px-5 pb-16 lg:px-8"><div class="flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-[#03695E] p-8 text-white sm:p-12 md:flex-row md:items-center"><div><p class="text-xs font-bold uppercase tracking-[.2em] text-[#b9e2aa]">WAKTUNYA PUNYA RUANG SENDIRI</p><h2 class="mt-3 font-display text-3xl font-extrabold">Sesi fokusmu dimulai di sini.</h2><p class="mt-2 text-sm text-white/75">Temukan ruang yang tepat untuk langkahmu berikutnya.</p></div><a href="{{ auth()->check() ? route('dashboard') : route('register') }}" class="shrink-0 rounded-full bg-[#6EAF5F] px-6 py-3.5 text-sm font-extrabold text-[#17211F] hover:bg-white">{{ auth()->check() ? 'Pilih ruangan' : 'Buat akun gratis' }} <span class="ml-2">↗</span></a></div></section>
     </main>
 
-    <footer class="border-t border-[#d3d9c6] bg-white"><div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-7 text-sm sm:flex-row sm:items-center sm:justify-between lg:px-8"><a href="{{ url('/') }}" class="font-display text-lg font-extrabold">Go<span class="text-[#6EAF5F]">Study</span></a><p class="text-xs text-[#53605c]">Ruang nyaman. Fokus maksimal. Bertumbuh bersama.</p><p class="text-xs text-[#53605c]">© {{ date('Y') }} GoStudy</p></div></footer>
+    <footer class="border-t border-[#d3d9c6] bg-white"><div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-7 text-sm sm:flex-row sm:items-center sm:justify-between lg:px-8"><a href="{{ url('/') }}" class="inline-flex items-center gap-2 font-display text-lg font-extrabold"><img src="{{ asset('images/logo-gostudy.jpg') }}" alt="Logo GoStudy" class="size-9 rounded-lg object-cover">Go<span class="text-[#6EAF5F]">Study</span></a><p class="text-xs text-[#53605c]">Ruang nyaman. Fokus maksimal. Bertumbuh bersama.</p><p class="text-xs text-[#53605c]">© {{ date('Y') }} GoStudy</p></div></footer>
 </body>
 </html>
