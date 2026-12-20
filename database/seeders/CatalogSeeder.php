@@ -29,11 +29,35 @@ class CatalogSeeder extends Seeder
         $branches = [
             [
                 'name' => 'UNJ Rawamangun', 'slug' => 'unj-rawamangun',
-                'address' => 'Rawamangun, Jakarta Timur', 'city' => 'Jakarta',
+                'address' => 'Rawamangun, Jakarta Timur', 'city' => 'Jakarta Timur',
             ],
             [
                 'name' => 'UI Depok', 'slug' => 'ui-depok',
                 'address' => 'Kawasan Universitas Indonesia, Depok', 'city' => 'Depok',
+            ],
+            [
+                'name' => 'Binus Kemanggisan', 'slug' => 'binus-kemanggisan',
+                'address' => 'Kemanggisan, Jakarta Barat', 'city' => 'Jakarta Barat',
+            ],
+            [
+                'name' => 'Trisakti Grogol', 'slug' => 'trisakti-grogol',
+                'address' => 'Grogol, Jakarta Barat', 'city' => 'Jakarta Barat',
+            ],
+            [
+                'name' => 'UIN Syarif Hidayatullah', 'slug' => 'uin-syarif-hidayatullah',
+                'address' => 'Ciputat, Tangerang Selatan', 'city' => 'Tangerang Selatan',
+            ],
+            [
+                'name' => 'Gunadarma Margonda', 'slug' => 'gunadarma-margonda',
+                'address' => 'Margonda Raya, Depok', 'city' => 'Depok',
+            ],
+            [
+                'name' => 'IPB Dramaga', 'slug' => 'ipb-dramaga',
+                'address' => 'Dramaga, Bogor', 'city' => 'Bogor',
+            ],
+            [
+                'name' => 'UPN Veteran Jakarta', 'slug' => 'upn-veteran-jakarta',
+                'address' => 'Pondok Labu, Jakarta Selatan', 'city' => 'Jakarta Selatan',
             ],
         ];
 
@@ -42,7 +66,7 @@ class CatalogSeeder extends Seeder
             $rooms = [
                 ['Focus Pod', 'focus-pod', 'Ruang privat untuk belajar dengan fokus penuh.', 1, ['Kedap suara', 'Wi-Fi cepat', 'Stop kontak'], 20000, 'photo-1497366754035-f200968a6e72'],
                 ['Study Room', 'study-room', 'Ruang nyaman untuk belajar mandiri atau berdua.', 2, ['Meja ergonomis', 'Whiteboard', 'Wi-Fi cepat'], 35000, 'photo-1497366216548-37526070297c'],
-                ['Group Meeting Room', 'group-meeting-room', 'Ruang kolaborasi untuk diskusi dan presentasi kelompok.', 6, ['Layar presentasi', 'Whiteboard', 'Kopi & teh'], 75000, 'photo-1517502884422-41ea4866d71c'],
+                ['Group Meeting Room', 'group-meeting-room', 'Ruang kolaborasi untuk diskusi dan presentasi kelompok.', 6, ['Layar presentasi', 'Whiteboard', 'Kopi & teh'], 75000, 'https://images.pexels.com/photos/18033206/pexels-photo-18033206.jpeg?auto=compress&cs=tinysrgb&w=1000'],
             ];
 
             foreach ($rooms as [$name, $slug, $description, $capacity, $facilities, $price, $photo]) {
@@ -55,7 +79,7 @@ class CatalogSeeder extends Seeder
                         'capacity' => $capacity,
                         'facilities' => $facilities,
                         'price_per_hour' => $price,
-                        'image_url' => 'https://images.unsplash.com/'.$photo.'?auto=format&fit=crop&w=1000&q=80',
+                        'image_url' => str_starts_with($photo, 'https://') ? $photo : 'https://images.unsplash.com/'.$photo.'?auto=format&fit=crop&w=1000&q=80',
                         'is_active' => true,
                     ],
                 );
